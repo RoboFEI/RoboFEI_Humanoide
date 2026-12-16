@@ -6,7 +6,7 @@ yellow='\e[1;33m'
 red='\e[0;31m'
 NC='\e[0m' #No Color
 
-folder_path="$HOME/RoboFEI-HT_2023_SOFTWARE"
+folder_path="$HOME/RoboFEI_Humanoide"
 
 echo -e "${blue} Remove Sudo password${NC}"
     username=$(whoami)
@@ -98,7 +98,7 @@ echo -e "${blue} Instalação das bibliotecas necessárias...${NC}"
 
 echo -e "${blue} setup new rules for usb names${NC}"
     sudo rm /etc/udev/rules.d/robot-usb-ports.rules
-    sudo cp "/home/robo/RoboFEI-HT_2023_SOFTWARE/robot_plugins/robot-usb-ports.rules" /etc/udev/rules.d/
+    sudo cp "$folder_path/robot_plugins/robot-usb-ports.rules" /etc/udev/rules.d/
     sudo udevadm control --reload-rules
     sudo udevadm trigger
     
