@@ -1,64 +1,77 @@
-# RoboFEI-HT_2023_SOFTWARE
+# RoboFEI Humanoide
 
-This repository contains the code written using ROS2, by RoboFEI team, which is currently used in our physical robots. 
+ROS 2 software developed by the RoboFEI team for its physical humanoid robots.
 
-It is divided in 8 packages: 
+---
 
-* control: contains the code related to the robots motion and its parameters;
-* custom_interfaces: contains all the custom interfaces used in the code;
-* decision: contains the code responsible for the robots decision;
-* GC: contains the code responsible for the robots communication with the game controller;
-* localization_pkg: contains the code responsible for the robots localization;
-* robotis_ws: contains the code responsible for the robots communication with its motors;
-* start: contains the launch file to run all the nodes at once;
-* um7: contains the code responsible for getting IMU measurements;
-* vision_pkg: contains the code responsible for the robots vision.
+## Packages
 
-## Installation:
-1. First, download this repo from github:
+The project is organized into the following packages:
 
-    ```$ git clone https://github.com/RoboFEI/RoboFEI-HT_2023_SOFTWARE.git```
+| Package | Description |
+|---|---|
+| **control** | Robot motion control and movement parameters. |
+| **custom_interfaces** | Custom ROS 2 interfaces used throughout the project. |
+| **decision** | Decision-making algorithms for the robots. |
+| **GC** | Communication with the GameController. |
+| **localization_pkg** | Robot localization. |
+| **robotis_ws** | Communication with the robot motors. |
+| **start** | Launch files to start all nodes together. |
+| **um7** | IMU data acquisition and processing. |
+| **vision_pkg** | Robot vision system. |
 
-2. Then, install ROS2 Humble and all the libraries that are used in our code:
+## Installation
 
-    ```$ ./comandos.sh```
+### 1. Clone the repository
 
-3. Compile all the packages, in the source folder (*if there are more folders besides src delete them*):
+```bash
+git clone https://github.com/RoboFEI/RoboFEI_Humanoide.git
+cd RoboFEI_Humanoide
+```
 
-   ```$ colcon build --symlink-install ```
+### 2. Install dependencies
 
-4. Setup the environment:
+Install **ROS 2 Humble** and the libraries required by the project:
 
-   ```$ source install/setup.bash```
-   
-5. Run all codes at once:
+```bash
+./comandos.sh
+```
 
-    ```$ ros2 launch start start.launch.py```
+### 3. Build the workspace
 
-6. Run the codes separately:
+From the repository root, compile the packages:
 
-    - Control: 
-    
-      ```$ ros2 launch robot_bringup control_bringup.launch.py```
+```bash
+colcon build --symlink-install
+```
 
-    - Decision: 
-    
-      ```$ ros2 run decision_pkg decision_node```
+### 4. Source the environment
 
-    - GC: 
-    
-      ```$ ros2 run game_controller connect```
+```bash
+source install/setup.bash
+```
 
-    - IMU: 
-    
-      ```$ ros2 run um7 um7_node ```
+## Running the Software
 
-    - Motors: 
+### Launch all nodes
 
-      ```$ ros2 run motors_pkg motors_communication```
-      
-    - Vision: 
-    
-      ```$ ros2 launch robot_bringup vision_bringup.launch.py```
+To start all nodes together:
 
+```bash
+ros2 launch start start.launch.py
+```
 
+### Run individual nodes
+
+The following commands allow you to run specific components independently.
+
+| Component | Command |
+|---|---|
+| **Control** | `ros2 launch robot_bringup control_bringup.launch.py` |
+| **Decision** | `ros2 run decision_pkg decision_node` |
+| **GameController** | `ros2 run game_controller connect` |
+| **IMU** | `ros2 run um7 um7_node` |
+| **Motors** | `ros2 run motors_pkg motors_communication` |
+| **Vision** | `ros2 launch robot_bringup vision_bringup.launch.py` |
+
+---
