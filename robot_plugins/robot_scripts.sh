@@ -3,6 +3,7 @@
 ROBOFEI_COMMANDS="$HOME/RoboFEI_Humanoide/robot_plugins/robot_commands"
 
 alias compile='"$ROBOFEI_COMMANDS/compile"'
+alias dinamixel='"$ROBOFEI_COMMANDS/dinamixel"'
 alias config='"$ROBOFEI_COMMANDS/config"'
 alias connect='"$ROBOFEI_COMMANDS/connect"'
 alias control='"$ROBOFEI_COMMANDS/control"'

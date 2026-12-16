@@ -1,0 +1,12 @@
+#!/bin/bash
+
+cd ../ROBOTIS 
+
+DYNAMIXEL_NAME=$(find . -maxdepth 1 -type d -name "Dy*" -printf '%f\n' -quit)
+
+# Verifica se encontrou
+[ -n "$DYNAMIXEL_NAME" ] || exit 1
+
+# Entra na pasta e executa o programa com o mesmo nome
+cd "$DYNAMIXEL_NAME"
+LD_LIBRARY_PATH="$(pwd)" "./$DYNAMIXEL_NAME"

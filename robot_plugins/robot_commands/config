@@ -1,6 +1,6 @@
 #!/bin/bash
 
-cd ~/RoboFEI-HT_2023_SOFTWARE/src
+cd ~/RoboFEI_Humanoide/src
 robot_number=$(python3 /home/robot_num.py)
 
 if [ $1 = 'c' ]; then

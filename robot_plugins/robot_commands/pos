@@ -1,6 +1,6 @@
 #!/bin/bash
 
-cd ~/RoboFEI-HT_2023_SOFTWARE
+cd ~/RoboFEI_Humanoide
 clear
 source install/setup.bash
 
@@ -9,11 +9,13 @@ if [ -z $1 ]; then
 	echo 'Movimento 1- Stand Still'
 	echo 'Movimento 2- Greeting'
 	echo 'Movimento 3- Right Kick'
-	echo 'Movimento 4- Left Kick'
+	echo 'Movimento 4- Left Kick' 
 	echo 'Movimento 5- Turn Right'
 	echo 'Movimento 6- Turn Left'
 	echo 'Movimento 7- Goodbye'
 	echo 'Movimento 8- Search Ball'
+	echo 'Movimento 11- Goalkeeper Fall Left'
+	echo 'Movimento 12- Goalkeeper Fall Right'
 	echo 'Movimento 13- Goalkeeper Middle'
 	echo 'Movimento 14- Walking'
 	echo 'Movimento 15- Gait'
@@ -21,6 +23,11 @@ if [ -z $1 ]; then
 	echo 'Movimento 17- Stand Up Front'
 	echo 'Movimento 18- Stand Up Left'
 	echo 'Movimento 19- Stand Up Right'
+	echo 'Movimento 20- Sidle Left'
+	echo 'Movimento 21- Sidle Right'
+	echo 'Movimento 36- Macarena'
+	echo 'Movimento 37- Reboladinha'
+	echo 'Movimento 38- Paradinho'
 	read n
 	clear
 	if [ $n = 1 ]; then
@@ -55,6 +62,14 @@ if [ -z $1 ]; then
 		echo '8- Search Ball'
 		echo ''
 	fi
+	if [ $n = 11 ]; then
+		echo '11- Goalkeeper Fall Left'
+		echo ''
+	fi
+	if [ $n = 12 ]; then
+		echo '12- Goalkeeper Fall Right'
+		echo ''
+	fi
 	if [ $n = 13 ]; then
 		echo '13- Goalkeeper Middle'
 		echo ''
@@ -76,11 +91,23 @@ if [ -z $1 ]; then
 		echo ''
 	fi
 	if [ $n = 20 ]; then
-		echo '20- Walk Left'
+		echo '20- Sidle Left'
 		echo ''
 	fi
 	if [ $n = 21 ]; then
-		echo '21- Walk Right'
+		echo '21- Sidle Right'
+		echo ''
+	fi
+	if [ $n = 36 ]; then
+		echo '36- Macarena'
+		echo ''
+	fi
+	if [ $n = 37 ]; then
+		echo '36- Reboladinha'
+		echo ''
+	fi
+	if [ $n = 38 ]; then
+		echo '36- Paradinho'
 		echo ''
 	fi
 else
